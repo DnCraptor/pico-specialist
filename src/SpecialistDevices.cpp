@@ -167,14 +167,14 @@ int SpecPitSound::calcValue()
         return 0;
     if (m_model == SpecModel::Sp580) {
         // SP-580 uses the RK sound circuit: OUT1 clocks counter 2,
-        // and OUT2 gates the inverted OUT0 signal.
+        // and OUT2 gates the OUT0 signal.
         auto* tone = m_pit->getCounter(0);
         auto* clock = m_pit->getCounter(1);
         auto* gate = m_pit->getCounter(2);
         tone->updateState();
         clock->updateState();
         gate->operateForTicks(clock->getSumOutTicks());
-        const int level = gate->getOut() ? 0 : MAX_SND_AMP - tone->getAvgOut();
+        const int level = gate->getOut() ? 0 : tone->getAvgOut();
         tone->resetStats();
         clock->resetStats();
         gate->resetStats();

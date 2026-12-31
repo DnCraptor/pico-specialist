@@ -56,7 +56,7 @@ set(CPU_MHZ 400 CACHE STRING "System clock in MHz")
 #set(CPU_MHZ 520 CACHE STRING "System clock in MHz")
 
 #set(m1p2-launcher ON)
-set(PORT_VERSION "0.5.1")
+set(PORT_VERSION "0.5.2")
 
 if(PICO_BOARD STREQUAL "olimex-pico-pc" OR PICO_BOARD STREQUAL "pimoroni-pico-dv")
     if(NOT SPECIALIST_VIDEO STREQUAL "HDMI")
@@ -198,7 +198,8 @@ endif()
 target_link_options(${PROJECT_NAME} PRIVATE -Xlinker --print-memory-usage --data-sections)
 target_compile_definitions(${PROJECT_NAME} PRIVATE FLASH_SIZE=${FLASH_SIZE})
 if(PICO_PLATFORM STREQUAL "rp2040")
-    target_compile_definitions(${PROJECT_NAME} PRIVATE SPECIALIST_SCANLINES)
+    target_compile_definitions(${PROJECT_NAME} PRIVATE SPECIALIST_SCANLINES
+        PICO_DIVIDER_IN_RAM=1 PICO_MEM_IN_RAM=1)
 endif()
 
 if (CMAKE_C_COMPILER_ID STREQUAL "GNU")
@@ -214,16 +215,20 @@ target_compile_options(${PROJECT_NAME} PUBLIC
         -Wno-error=implicit-fallthrough=
         -Wno-error=stringop-truncation
         -Wno-error=restrict
-        -w
 )
 endif ()
 
 # performance:
 target_compile_options(${PROJECT_NAME} PRIVATE
     -O3 -ffunction-sections -fdata-sections
+    # Обработчики вывода видео работают из RAM: циклы в них не должны
+    # превращаться в вызовы memset/memcpy из flash.
+    -fno-tree-loop-distribute-patterns
     $<$<COMPILE_LANGUAGE:CXX>:-fno-exceptions -fno-rtti -fno-threadsafe-statics>
 )
 target_link_options(${PROJECT_NAME} PRIVATE -Wl,--gc-sections)
+# Нехватку памяти под файл обрабатывает сама программа (new (std::nothrow))
+target_compile_definitions(${PROJECT_NAME} PRIVATE PICO_MALLOC_PANIC=0)
 
 include(CheckIPOSupported)
 check_ipo_supported(RESULT IPO_SUPPORTED OUTPUT IPO_ERROR LANGUAGES C CXX)

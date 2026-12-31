@@ -683,7 +683,7 @@ static const MenuItem systemClockItems[] = {
 #if defined(HDMI_DVI)
     {"400 MHz", nullptr, nullptr, nullptr, menuItemDisabled, nullptr},
 #elif defined(RGB_TV)
-    {"448 MHz", nullptr, nullptr, nullptr, menuItemDisabled, nullptr},
+    {"400 MHz", nullptr, nullptr, nullptr, menuItemDisabled, nullptr},
 #elif defined(PICO_RP2040)
     {"400 MHz", nullptr, nullptr, nullptr, systemClockItemEnabled, nullptr},
     {"402 MHz", nullptr, nullptr, nullptr, systemClockItemEnabled, nullptr},
@@ -1006,29 +1006,26 @@ static void showTextDialog(const char* title, const char* const* lines, int line
 void showAboutDialog()
 {
     static const char* const lines[] = {
+        // Не больше 21 строки: столько помещается на VGA и NTSC
         "Specialist emulator for",
-        "Murmulator 1.x / Murmulator 2.0",
-        "and Raspberry Pi Pico 2 (RP2350)",
+        "RP2040 and RP2350 boards",
         "",
-        "This firmware is a port of the",
-        "Specialist platform from the",
-        "multi-system emulator emu80v4.",
+        "Port of the Specialist platform",
+        "from the emulator emu80v4",
         "",
-        "Original emulator:",
-        "Victor Pykhonyn (Pyk)",
+        "Original emulator: Victor Pykhonyn (Pyk)",
         "https://emu80.org/",
-        "",
-        "Port author: @Michael_V1973",
         "",
         "Special thanks to Victor Pykhonyn (Pyk)",
         "for his invaluable contribution to",
         "preserving and promoting classic",
         "8-bit computer platforms.",
         "",
+        "Port author: @Michael_V1973",
         "Murmulator community:",
         "https://t.me/ZX_MURMULATOR/279905",
         "",
-        "Build: " __DATE__ " " __TIME__,
+        "Version " PORT_VERSION ", " __DATE__ " " __TIME__,
         "",
         "Enter / Esc - close"
     };

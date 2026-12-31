@@ -610,8 +610,8 @@ void graphics_fill(
 {
 #ifdef SPECIALIST_SCANLINES
     if (menu_text_active()) {
-        const int right = (x + (int)width) / 8;
-        const int bottom = (y + (int)height) / 8;
+        const int right = (x + (int)width - 1) / 8;
+        const int bottom = (y + (int)height - 1) / 8;
         const uint32_t cell = ' ' | (uint32_t)color << 8;
         for (int row = y < 0 ? 0 : y / 8; row <= bottom && row < RGB_MENU_ROWS; ++row)
             for (int col = x < 0 ? 0 : x / 8; col <= right && col < RGB_MENU_COLS; ++col)
