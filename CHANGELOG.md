@@ -30,5 +30,5 @@
 
 ## Прошлые сборки
 
-Раньше «Специалист» был частью общего порта Emu80, релизы которого публиковались в репозитории
-[emu80v4](https://github.com/DnCraptor/emu80v4/releases).
+Раньше «Специалист» жил в ветке `specialist` репозитория
+[emu80v4](https://github.com/DnCraptor/emu80v4).
