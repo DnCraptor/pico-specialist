@@ -38,6 +38,29 @@
 
 MX требует SD-карту. Восемь банков RAM-диска хранятся в файле `/specialist/mx.ramdisk` размером 512 КиБ. Изменения сохраняются при смене кэшируемого блока, сбросе и закрытии OSD. Команда **Load** записывает `PROGRAM.EXE` в пустой первый банк RAM-диска. **Load and run** запускает программу из ОЗУ. Два дисковода открываются через **Programs and media → Floppy disks** и принимают образы `.odi` и `.ord` размером 800 КиБ.
 
+## Builds
+
+Готовые `.uf2` лежат в [релизах](https://github.com/DnCraptor/pico-specialist/releases). Имя файла: `<плата><чип>-specialist-<МГц>[-<звук>]-<видео>-<версия>.uf2`.
+
+| Префикс | Плата | Чип | Видео | Звук |
+| --- | --- | --- | --- | --- |
+| `m1p1`, `m1p2` | Murmulator 1.x | RP2040, RP2350 | `HDMI-DVI`, `VGA`, `TV-RGB`, `TV-SOFT-PAL`, `TV-SOFT-NTSC` | I2S или PWM, определяется при старте |
+| `m2p1`, `m2p2` | Murmulator 2.0 | RP2040, RP2350 | `HDMI-DVI`, `VGA`, `TV-RGB`, `TV-SOFT-PAL`, `TV-SOFT-NTSC` | I2S или PWM, определяется при старте |
+| `PCp1`, `PCp2` | Olimex PICO-PC | RP2040, RP2350 | `HDMI-DVI` | PWM |
+| `DVp1`, `DVp2` | Pimoroni Pico DV | RP2040, RP2350 | `HDMI-DVI` | I2S |
+| `z0p1`, `z0p2` | Waveshare PiZero | RP2040, RP2350 | `HDMI-DVI` | I2S или PWM, определяется при старте |
+
+В `HDMI-DVI` на RP2350 звук идёт и по самому HDMI, на RP2040 по HDMI идёт только картинка.
+
+Установка: зажмите BOOTSEL, подключите плату по USB и скопируйте `.uf2` на появившийся диск.
+
+История версий — в [CHANGELOG.md](CHANGELOG.md).
+
+## TODO
+
+- **Звук по HDMI на RP2040.** Сейчас он есть только на RP2350.
+- **Специалист MX2.** В Emu80 v4 эта модель появилась позже, сюда она не перенесена.
+
 ## Сборка
 
 Нужны Pico SDK 2.2.0 с TinyUSB, ARM GNU Toolchain, CMake и Ninja. Пример для Murmulator 2.0 с RP2350 и HDMI:
