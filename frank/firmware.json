@@ -1,0 +1,78 @@
+{
+  "$schema": "https://raw.githubusercontent.com/rh1tech/frank-firmware/main/schema/firmware.schema.json",
+  "schema": 1,
+  "slug": "pico-specialist",
+  "name": "Specialist",
+  "category": "computer",
+  "authors": [
+    "DnCraptor",
+    "Viktor Pykhonin"
+  ],
+  "psram": "none",
+  "audio": [
+    "I2S",
+    "PWM",
+    "HDMI"
+  ],
+  "screenshots": [
+    "screens/1.png",
+    "screens/2.png"
+  ],
+  "text": {
+    "en": {
+      "excerpt": "Specialist, a Soviet DIY home computer: four models, 8080 or Z80, tape and disk images, an on-screen menu.",
+      "summary": "An emulator of the Specialist, a Soviet DIY home computer, based on Emu80 v4 by Viktor Pykhonin. The ROMs of all four models are built in; programs are loaded from the SD card.",
+      "highlights": [
+        "Models: Specialist (Monitor 2), SP-580, MX (RAMFOS) and Lik.",
+        "8080 or Z80, selected in the menu.",
+        "Programs: .rks, .spt, .cas, .tsx, .cpu with .i80.",
+        "Tape in WAV and CSW.",
+        "MX: RAM disk and two floppy drives with .odi and .ord images.",
+        "On-screen menu, settings are kept on the SD card.",
+        "HDMI, VGA, composite PAL/NTSC or RGB, depending on the board and the file.",
+        "PS/2 and USB keyboards, gamepads."
+      ]
+    },
+    "ru": {
+      "excerpt": "«Специалист»: четыре модели, 8080 или Z80, образы лент и дискет, экранное меню.",
+      "summary": "Эмулятор советского самодельного компьютера «Специалист» на основе Emu80 v4 Виктора Пыхонина. ПЗУ всех четырёх моделей встроены, программы загружаются с SD-карты.",
+      "highlights": [
+        "Модели: Специалист (Монитор 2), SP-580, MX (RAMFOS) и «Лик».",
+        "8080 или Z80, выбирается в меню.",
+        "Программы: .rks, .spt, .cas, .tsx, .cpu вместе с .i80.",
+        "Лента в WAV и CSW.",
+        "MX: RAM-диск и два дисковода, образы .odi и .ord.",
+        "Экранное меню, настройки хранятся на SD-карте.",
+        "HDMI, VGA, композит PAL/NTSC или RGB, смотря какая плата и какой файл.",
+        "Клавиатуры PS/2 и USB, геймпады."
+      ]
+    }
+  },
+  "entries": [
+    {
+      "id": "pico-specialist",
+      "title": "Specialist (Murmulator)",
+      "description": "Specialist, a Soviet DIY home computer. Four models, 8080 or Z80, programs, tape and floppy images from the SD card.",
+      "controls": "Alt: menu, Alt+F3: load and run, Alt+F11: reset, Ctrl+Alt+Del: reboot.",
+      "launcher": false
+    }
+  ],
+  "files": [
+    {
+      "match": "*-specialist-*",
+      "variant": ""
+    },
+    {
+      "match": "*-TV-SOFT-PAL-*",
+      "variant": "PAL"
+    },
+    {
+      "match": "*-TV-SOFT-NTSC-*",
+      "variant": "NTSC"
+    },
+    {
+      "match": "*-TV-RGB-*",
+      "video": "RGB"
+    }
+  ]
+}
