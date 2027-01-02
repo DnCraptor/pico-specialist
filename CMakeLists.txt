@@ -56,7 +56,7 @@ set(CPU_MHZ 400 CACHE STRING "System clock in MHz")
 #set(CPU_MHZ 520 CACHE STRING "System clock in MHz")
 
 #set(m1p2-launcher ON)
-set(PORT_VERSION "0.5.2")
+set(PORT_VERSION "0.5.3")
 
 if(PICO_BOARD STREQUAL "olimex-pico-pc" OR PICO_BOARD STREQUAL "pimoroni-pico-dv")
     if(NOT SPECIALIST_VIDEO STREQUAL "HDMI")
